@@ -15,7 +15,7 @@ to put its MovingPlatforms AFTER Platforms, which would alter the drawing order.
 
 thanks bmg.
 */
-public sealed class MovingPlatform : AbstractAsset, IDeserializable<MovingPlatform>
+public sealed class MovingPlatform : AbstractAsset, IDeserializable<MovingPlatform>, IAssetParent
 {
     public string PlatID { get; set; } = null!;
     public Animation Animation { get; set; } = null!;
@@ -84,4 +84,7 @@ public sealed class MovingPlatform : AbstractAsset, IDeserializable<MovingPlatfo
         foreach (AbstractAsset a in Assets)
             a.DrawOn(canvas, childTrans, config, context, state);
     }
+
+    AbstractAsset[] IAssetParent.GetChildrenArray(AbstractAsset child) => Assets;
+    void IAssetParent.SetChildrenArray(AbstractAsset child, AbstractAsset[] newArray) => Assets = newArray;
 }

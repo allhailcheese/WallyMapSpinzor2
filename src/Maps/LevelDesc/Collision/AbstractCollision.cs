@@ -41,7 +41,7 @@ public abstract class AbstractCollision : IDrawable, ISerializable
     public double ToX => X1 > X2 ? X1 : X2;
     public double ToY => X1 > X2 ? Y1 : Y2;
 
-    public DynamicCollision? Parent { get; set; }
+    public ICollisionParent? Parent { get; set; }
 
     public AbstractCollision() { }
 
@@ -275,4 +275,13 @@ public abstract class AbstractCollision : IDrawable, ISerializable
     public abstract Color GetColor(RenderConfig config);
 
     public abstract CollisionTypeFlags CollisionType { get; }
+}
+
+public interface ICollisionParent
+{
+    public double X { get; set; }
+    public double Y { get; set; }
+    public AbstractCollision[] Children { get; set; }
+
+    public (double, double) GetOffset(RenderContext context);
 }

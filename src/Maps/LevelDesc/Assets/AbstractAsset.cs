@@ -15,7 +15,7 @@ public abstract class AbstractAsset : ISerializable, IDrawable
     public double X { get; set; }
     public double Y { get; set; }
 
-    public AbstractAsset? Parent { get; set; }
+    public IAssetParent? Parent { get; set; }
 
     public AbstractAsset() { }
     protected AbstractAsset(XElement e)
@@ -105,4 +105,10 @@ public abstract class AbstractAsset : ISerializable, IDrawable
             scaleX: W is not null ? 1 : ScaleX,
             scaleY: H is not null ? 1 : ScaleY
         );
+}
+
+public interface IAssetParent
+{
+    public AbstractAsset[] GetChildrenArray(AbstractAsset child);
+    public void SetChildrenArray(AbstractAsset child, AbstractAsset[] newArray);
 }

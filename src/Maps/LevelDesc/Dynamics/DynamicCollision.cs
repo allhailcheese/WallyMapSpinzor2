@@ -3,7 +3,7 @@ using System.Xml.Linq;
 
 namespace WallyMapSpinzor2;
 
-public sealed class DynamicCollision : AbstractDynamic<AbstractCollision>, IDeserializable<DynamicCollision>
+public sealed class DynamicCollision : AbstractDynamic<AbstractCollision>, IDeserializable<DynamicCollision>, ICollisionParent
 {
     public DynamicCollision() : base() { }
     DynamicCollision(XElement e) : base(e) { }

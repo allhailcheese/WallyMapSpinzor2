@@ -4,7 +4,7 @@ using System.Xml.Linq;
 
 namespace WallyMapSpinzor2;
 
-public sealed class Platform : AbstractAsset, IDeserializable<Platform>
+public sealed class Platform : AbstractAsset, IDeserializable<Platform>, IAssetParent
 {
     private const string NO_SKULLS = "am_NoSkulls";
     private const string HOTKEY = "am_Hotkey";
@@ -19,7 +19,7 @@ public sealed class Platform : AbstractAsset, IDeserializable<Platform>
     public string[]? Theme { get; set; }
     public string? ScoringType { get; set; }
 
-    public AbstractAsset[]? AssetChildren { get; set; } = null!;
+    public AbstractAsset[]? AssetChildren { get; set; } = null;
 
     public bool NoSkulls => InstanceName == NO_SKULLS;
     public string? Hotkey => InstanceName.StartsWith(HOTKEY) ? InstanceName[(InstanceName.LastIndexOf('_') + 1)..] : null;
@@ -105,5 +105,17 @@ public sealed class Platform : AbstractAsset, IDeserializable<Platform>
             foreach (AbstractAsset a in AssetChildren!)
                 a.DrawOn(canvas, childTrans, config, context, state);
         }
+    }
+
+    AbstractAsset[] IAssetParent.GetChildrenArray(AbstractAsset child)
+    {
+        ArgumentNullException.ThrowIfNull(AssetName);
+        return AssetChildren!;
+    }
+
+    void IAssetParent.SetChildrenArray(AbstractAsset child, AbstractAsset[] newArray)
+    {
+        AssetChildren = newArray;
+        AssetName = null;
     }
 }

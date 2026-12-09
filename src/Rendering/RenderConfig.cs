@@ -19,6 +19,13 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
         BOTTOM,
     }
 
+    public enum ShowDestructibleObjectAssetsConfigEnum
+    {
+        None,
+        Normal,
+        Hurt,
+    }
+
     public TimeSpan Time { get; set; }
 
     //Which ScoringType to use
@@ -79,6 +86,8 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
     public required bool ShowAssets { get; set; }
     //whether to show the background
     public required bool ShowBackground { get; set; }
+    // which destructible object assets, if any, to show
+    public required ShowDestructibleObjectAssetsConfigEnum ShowDestructibleObjectAssets { get; set; }
     //whether to show collision
     public required bool ShowCollision { get; set; }
     //whether to show collision normal overrides
@@ -224,6 +233,7 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
         ShowSpawnBotBounds = other.ShowSpawnBotBounds;
         ShowAssets = other.ShowAssets;
         ShowBackground = other.ShowBackground;
+        ShowDestructibleObjectAssets = other.ShowDestructibleObjectAssets;
         ShowCollision = other.ShowCollision;
         ShowCollisionNormalOverride = other.ShowCollisionNormalOverride;
         ShowFireOffsetLocation = other.ShowFireOffsetLocation;
@@ -340,6 +350,7 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
         ShowSpawnBotBounds = getBool(nameof(ShowSpawnBotBounds), @default.ShowSpawnBotBounds);
         ShowAssets = getBool(nameof(ShowAssets), @default.ShowAssets);
         ShowBackground = getBool(nameof(ShowBackground), @default.ShowBackground);
+        ShowDestructibleObjectAssets = getEnum(nameof(ShowDestructibleObjectAssets), @default.ShowDestructibleObjectAssets);
         ShowCollision = getBool(nameof(ShowCollision), @default.ShowCollision);
         ShowCollisionNormalOverride = getBool(nameof(ShowCollisionNormalOverride), @default.ShowCollisionNormalOverride);
         ShowFireOffsetLocation = getBool(nameof(ShowFireOffsetLocation), @default.ShowFireOffsetLocation);
@@ -451,6 +462,7 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
         addValue(nameof(ShowSpawnBotBounds), ShowSpawnBotBounds);
         addValue(nameof(ShowAssets), ShowAssets);
         addValue(nameof(ShowBackground), ShowBackground);
+        addValue(nameof(ShowDestructibleObjectAssets), ShowDestructibleObjectAssets);
         addValue(nameof(ShowCollision), ShowCollision);
         addValue(nameof(ShowCollisionNormalOverride), ShowCollisionNormalOverride);
         addValue(nameof(ShowFireOffsetLocation), ShowFireOffsetLocation);
@@ -551,6 +563,7 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
         ShowSpawnBotBounds = false,
         ShowAssets = true,
         ShowBackground = true,
+        ShowDestructibleObjectAssets = ShowDestructibleObjectAssetsConfigEnum.Normal,
         ShowCollision = true,
         ShowCollisionNormalOverride = true,
         ShowFireOffsetLocation = false,

@@ -1,3 +1,4 @@
+using System;
 using System.Linq;
 using System.Xml.Linq;
 
@@ -5,8 +6,9 @@ namespace WallyMapSpinzor2;
 
 internal static class MapXmlExtensions
 {
-    public static AbstractCollision[] DeserializeCollisionChildren(this XElement e) =>
-        [.. e.Elements().Select(DeserializeCollision).Where(c => c is not null)!];
+    public static C[] DeserializeChildren<C>(this XElement e, Func<XElement, C?> mapper) => [.. e.Elements().Select(mapper).Where(c => c is not null)!];
+
+    public static AbstractCollision[] DeserializeCollisionChildren(this XElement e) => e.DeserializeChildren(DeserializeCollision);
 
     public static AbstractCollision? DeserializeCollision(this XElement e) => e.Name.LocalName switch
     {
@@ -26,8 +28,7 @@ internal static class MapXmlExtensions
         _ => null
     };
 
-    public static AbstractItemSpawn[] DeserializeItemSpawnChildren(this XElement e) =>
-        [.. e.Elements().Select(DeserializeItemSpawn).Where(i => i is not null)!];
+    public static AbstractItemSpawn[] DeserializeItemSpawnChildren(this XElement e) => e.DeserializeChildren(DeserializeItemSpawn);
 
     public static AbstractItemSpawn? DeserializeItemSpawn(this XElement e) => e.Name.LocalName switch
     {
@@ -38,8 +39,7 @@ internal static class MapXmlExtensions
         _ => null
     };
 
-    public static AbstractVolume[] DeserializeVolumeChildren(this XElement e) =>
-        [.. e.Elements().Select(DeserializeVolume).Where(v => v is not null)!];
+    public static AbstractVolume[] DeserializeVolumeChildren(this XElement e) => e.DeserializeChildren(DeserializeVolume);
 
     public static AbstractVolume? DeserializeVolume(this XElement e) => e.Name.LocalName switch
     {
@@ -49,8 +49,7 @@ internal static class MapXmlExtensions
         _ => null
     };
 
-    public static AbstractKeyFrame[] DeserializeKeyFrameChildren(this XElement e) =>
-        [.. e.Elements().Select(DeserializeKeyFrame).Where(k => k is not null)!];
+    public static AbstractKeyFrame[] DeserializeKeyFrameChildren(this XElement e) => e.DeserializeChildren(DeserializeKeyFrame);
 
     public static AbstractKeyFrame? DeserializeKeyFrame(this XElement e) => e.Name.LocalName switch
     {
@@ -59,8 +58,7 @@ internal static class MapXmlExtensions
         _ => null
     };
 
-    public static AbstractAsset[] DeserializeAssetChildren(this XElement e) =>
-        [.. e.Elements().Select(DeserializeAsset).Where(a => a is not null)!];
+    public static AbstractAsset[] DeserializeAssetChildren(this XElement e) => e.DeserializeChildren(DeserializeAsset);
 
     public static AbstractAsset? DeserializeAsset(this XElement e) => e.Name.LocalName switch
     {

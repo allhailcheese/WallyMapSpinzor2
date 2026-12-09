@@ -29,14 +29,15 @@ public sealed class LevelDesc : IDeserializable<LevelDesc>, ISerializable, IDraw
     public AbstractCollision[] Collisions { get; set; } = null!;
     public LevelMud? Mud { get; set; }
     public DynamicCollision[] DynamicCollisions { get; set; } = null!;
+    public DestructibleObject[] DestructibleObjects { get; set; } = null!;
     public Respawn[] Respawns { get; set; } = null!;
     public DynamicRespawn[] DynamicRespawns { get; set; } = null!;
     public AbstractItemSpawn[] ItemSpawns { get; set; } = null!;
     public DynamicItemSpawn[] DynamicItemSpawns { get; set; } = null!;
-    public NavNode[] NavNodes { get; set; } = null!;
-    public DynamicNavNode[] DynamicNavNodes { get; set; } = null!;
     public WaveData[] WaveDatas { get; set; } = null!;
     public AnimatedBackground[] AnimatedBackgrounds { get; set; } = null!;
+    public NavNode[] NavNodes { get; set; } = null!;
+    public DynamicNavNode[] DynamicNavNodes { get; set; } = null!;
 
     public LevelDesc() { }
     private LevelDesc(XElement e)
@@ -58,6 +59,7 @@ public sealed class LevelDesc : IDeserializable<LevelDesc>, ISerializable, IDraw
         Collisions = e.DeserializeCollisionChildren();
         Mud = e.DeserializeTo<LevelMud>();
         DynamicCollisions = e.DeserializeChildrenOfType<DynamicCollision>();
+        DestructibleObjects = e.DeserializeChildrenOfType<DestructibleObject>("DestructibleCollision");
         Respawns = e.DeserializeChildrenOfType<Respawn>();
         DynamicRespawns = e.DeserializeChildrenOfType<DynamicRespawn>();
         ItemSpawns = e.DeserializeItemSpawnChildren();
@@ -91,6 +93,7 @@ public sealed class LevelDesc : IDeserializable<LevelDesc>, ISerializable, IDraw
         if (Mud is not null && Mud.IsValid)
             e.AddSerialized(Mud, "MudCollision");
         e.AddManySerialized(DynamicCollisions);
+        e.AddManySerialized(DestructibleObjects, "DestructibleCollision");
         e.AddManySerialized(Respawns);
         e.AddManySerialized(DynamicRespawns);
         e.AddManySerialized(ItemSpawns);
@@ -146,6 +149,8 @@ public sealed class LevelDesc : IDeserializable<LevelDesc>, ISerializable, IDraw
             c.DrawOn(canvas, trans, config, context, state);
         foreach (DynamicCollision dc in DynamicCollisions)
             dc.DrawOn(canvas, trans, config, context, state);
+        foreach (DestructibleObject @do in DestructibleObjects)
+            @do.DrawOn(canvas, trans, config, context, state);
         Mud?.DrawOn(canvas, trans, config, context, state);
         foreach (Respawn r in Respawns)
             r.DrawOn(canvas, trans, config, context, state);
