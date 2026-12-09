@@ -136,9 +136,9 @@ public sealed class DestructibleObject : IDeserializable<DestructibleObject>, IS
 
     void IAssetParent.SetChildrenArray(AbstractAsset child, AbstractAsset[] newArray)
     {
-        if (Assets.Contains(child)) Assets = (Asset[])newArray;
-        if (HurtAssets.Contains(child)) HurtAssets = (Asset[])newArray;
-        if (TrimAssets.Contains(child)) TrimAssets = (Asset[])newArray;
-        throw new ArgumentException("DestructibleObject does not have such a child");
+        if (Assets.Contains(child)) Assets = [.. newArray.Cast<Asset>()];
+        else if (HurtAssets.Contains(child)) HurtAssets = [.. newArray.Cast<Asset>()];
+        else if (TrimAssets.Contains(child)) TrimAssets = [.. newArray.Cast<Asset>()];
+        else throw new ArgumentException("DestructibleObject does not have such a child");
     }
 }
