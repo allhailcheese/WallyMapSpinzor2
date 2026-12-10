@@ -109,6 +109,6 @@ public abstract class AbstractAsset : ISerializable, IDrawable
 
 public interface IAssetParent
 {
-    public AbstractAsset[] GetChildrenArray(AbstractAsset child);
+    public AbstractAsset[]? GetChildrenArray(AbstractAsset child);
     public void SetChildrenArray(AbstractAsset child, AbstractAsset[] newArray);
 }

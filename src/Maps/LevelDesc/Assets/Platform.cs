@@ -107,9 +107,9 @@ public sealed class Platform : AbstractAsset, IDeserializable<Platform>, IAssetP
         }
     }
 
-    AbstractAsset[] IAssetParent.GetChildrenArray(AbstractAsset child)
+    AbstractAsset[]? IAssetParent.GetChildrenArray(AbstractAsset child)
     {
-        return AssetChildren ?? throw new Exception($"{nameof(IAssetParent.GetChildrenArray)} called on Platform with an AssetName");
+        return AssetChildren;
     }
 
     void IAssetParent.SetChildrenArray(AbstractAsset child, AbstractAsset[] newArray)
