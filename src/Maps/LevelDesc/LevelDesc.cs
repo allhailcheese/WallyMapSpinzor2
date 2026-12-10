@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using System.Diagnostics.CodeAnalysis;
 using System.Linq;
 using System.Xml.Linq;
 
@@ -12,34 +13,35 @@ public sealed class LevelDesc : IDeserializable<LevelDesc>, ISerializable, IDraw
 
     private static readonly (int, int)[] ZOMBIE_SPAWNS = [(230, 390), (180, 900), (-1160, 900), (-1990, 390)];
 
-    public string AssetDir { get; set; } = null!;
-    public string LevelName { get; set; } = null!;
-    public int NumFrames { get; set; }
-    public double SlowMult { get; set; }
+    public required string AssetDir { get; set; }
+    public required string LevelName { get; set; }
+    public int NumFrames { get; set; } = 0;
+    public double SlowMult { get; set; } = 1;
 
-    public CameraBounds CameraBounds { get; set; } = null!;
-    public SpawnBotBounds SpawnBotBounds { get; set; } = null!;
-    public Background[] Backgrounds { get; set; } = null!;
-    public LevelSound[] LevelSounds { get; set; } = null!;
+    public required CameraBounds CameraBounds { get; set; }
+    public required SpawnBotBounds SpawnBotBounds { get; set; }
+    public required Background[] Backgrounds { get; set; }
+    public LevelSound[] LevelSounds { get; set; } = [];
     public TeamScoreboard? TeamScoreboard { get; set; }
-    public AbstractAsset[] Assets { get; set; } = null!;
-    public LevelAnim[] LevelAnims { get; set; } = null!;
-    public LevelAnimation[] LevelAnimations { get; set; } = null!;
-    public AbstractVolume[] Volumes { get; set; } = null!;
-    public AbstractCollision[] Collisions { get; set; } = null!;
+    public AbstractAsset[] Assets { get; set; } = [];
+    public LevelAnim[] LevelAnims { get; set; } = [];
+    public LevelAnimation[] LevelAnimations { get; set; } = [];
+    public AbstractVolume[] Volumes { get; set; } = [];
+    public AbstractCollision[] Collisions { get; set; } = [];
     public LevelMud? Mud { get; set; }
-    public DynamicCollision[] DynamicCollisions { get; set; } = null!;
-    public DestructibleObject[] DestructibleObjects { get; set; } = null!;
-    public Respawn[] Respawns { get; set; } = null!;
-    public DynamicRespawn[] DynamicRespawns { get; set; } = null!;
-    public AbstractItemSpawn[] ItemSpawns { get; set; } = null!;
-    public DynamicItemSpawn[] DynamicItemSpawns { get; set; } = null!;
-    public WaveData[] WaveDatas { get; set; } = null!;
-    public AnimatedBackground[] AnimatedBackgrounds { get; set; } = null!;
-    public NavNode[] NavNodes { get; set; } = null!;
-    public DynamicNavNode[] DynamicNavNodes { get; set; } = null!;
+    public DynamicCollision[] DynamicCollisions { get; set; } = [];
+    public DestructibleObject[] DestructibleObjects { get; set; } = [];
+    public Respawn[] Respawns { get; set; } = [];
+    public DynamicRespawn[] DynamicRespawns { get; set; } = [];
+    public AbstractItemSpawn[] ItemSpawns { get; set; } = [];
+    public DynamicItemSpawn[] DynamicItemSpawns { get; set; } = [];
+    public WaveData[] WaveDatas { get; set; } = [];
+    public AnimatedBackground[] AnimatedBackgrounds { get; set; } = [];
+    public NavNode[] NavNodes { get; set; } = [];
+    public DynamicNavNode[] DynamicNavNodes { get; set; } = [];
 
     public LevelDesc() { }
+    [SetsRequiredMembers]
     private LevelDesc(XElement e)
     {
         AssetDir = e.GetAttribute("AssetDir");
