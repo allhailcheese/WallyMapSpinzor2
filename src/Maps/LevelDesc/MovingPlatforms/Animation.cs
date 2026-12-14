@@ -13,7 +13,7 @@ public sealed class Animation : IDeserializable<Animation>, ISerializable
     public double? CenterY { get; set; }
     public bool EaseIn { get; set; }
     public bool EaseOut { get; set; }
-    public uint EasePower { get; set; }
+    public uint EasePower { get; set; } = 2;
     public uint StartFrame { get; set; }
     public AbstractKeyFrame[] KeyFrames { get; set; } = null!;
 
