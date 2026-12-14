@@ -1,4 +1,5 @@
 using System;
+using System.Diagnostics.CodeAnalysis;
 using System.IO;
 using System.Xml.Linq;
 
@@ -123,6 +124,6 @@ public abstract class AbstractAssetWithAssetName : AbstractAsset
 
 public interface IAssetParent
 {
-    public AbstractAsset[]? GetChildrenArray(AbstractAsset child);
-    public void SetChildrenArray(AbstractAsset child, AbstractAsset[] newArray);
+    [DisallowNull]
+    AbstractAsset[]? Children { get; set; }
 }

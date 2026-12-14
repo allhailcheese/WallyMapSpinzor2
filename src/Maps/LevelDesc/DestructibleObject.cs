@@ -11,9 +11,7 @@ public sealed class DestructibleObject : AbstractAsset, IDeserializable<Destruct
     public double HurtThreshold { get; set; } = 100;
     public string? DestroyPower { get; set; }
     public AbstractCollision[] Collisions { get; set; } = [];
-    public Asset[] Assets { get; set; } = [];
-    public Asset[] HurtAssets { get; set; } = [];
-    public Asset[] TrimAssets { get; set; } = [];
+    public AssetChild[] AssetChildren { get; set; } = [];
 
     public DestructibleObject() : base() { }
     private DestructibleObject(XElement e) : base(e)
@@ -22,17 +20,20 @@ public sealed class DestructibleObject : AbstractAsset, IDeserializable<Destruct
         ImpulseDamageMult = e.GetDoubleAttribute("ImpulseDamageMult", 1);
         HurtThreshold = e.GetDoubleAttribute("HurtThreshold", HP);
         DestroyPower = e.GetAttributeOrNull("DestroyPower");
+
         Collisions = e.DeserializeCollisionChildren();
         foreach (AbstractCollision c in Collisions)
             c.Parent = this;
-        Assets = e.DeserializeChildrenOfType<Asset>("Asset");
-        foreach (Asset a in Assets)
-            a.Parent = this;
-        HurtAssets = e.DeserializeChildrenOfType<Asset>("HurtAsset");
-        foreach (Asset a in HurtAssets)
-            a.Parent = this;
-        TrimAssets = e.DeserializeChildrenOfType<Asset>("TrimAsset");
-        foreach (Asset a in TrimAssets)
+
+        AssetChild[] assets = e.DeserializeChildrenOfType<AssetChild>("Asset");
+        foreach (AssetChild child in assets) child.Type = DestructibleObjectChildTypeEnum.BASE;
+        AssetChild[] hurtAssets = e.DeserializeChildrenOfType<AssetChild>("HurtAsset");
+        foreach (AssetChild child in assets) child.Type = DestructibleObjectChildTypeEnum.HURT;
+        AssetChild[] trimAssets = e.DeserializeChildrenOfType<AssetChild>("TrimAsset");
+        foreach (AssetChild child in assets) child.Type = DestructibleObjectChildTypeEnum.TRIM;
+
+        AssetChildren = [.. assets, .. hurtAssets, .. trimAssets];
+        foreach (AssetChild a in AssetChildren)
             a.Parent = this;
     }
     public static DestructibleObject Deserialize(XElement e) => new(e);
@@ -45,9 +46,7 @@ public sealed class DestructibleObject : AbstractAsset, IDeserializable<Destruct
         if (HurtThreshold != HP) e.SetAttributeValue("HurtThreshold", HurtThreshold);
         if (DestroyPower is not null) e.SetAttributeValue("DestroyPower", DestroyPower);
         e.AddManySerialized(Collisions);
-        e.AddManySerialized(Assets, "Asset");
-        e.AddManySerialized(HurtAssets, "HurtAsset");
-        e.AddManySerialized(TrimAssets, "TrimAsset");
+        e.AddManySerialized(AssetChildren);
     }
 
     string ISerializable.GetXmlName() => "DestructibleCollision";
@@ -58,22 +57,23 @@ public sealed class DestructibleObject : AbstractAsset, IDeserializable<Destruct
         foreach (AbstractCollision col in Collisions)
             col.DrawOn(canvas, colTrans, config, context, state);
 
-        Transform assetTrans = trans * Transform;
-
-        switch (config.ShowDestructibleObjectAssets)
+        if (config.ShowDestructibleObjectAssets != RenderConfig.ShowDestructibleObjectAssetsConfigEnum.None)
         {
-            case RenderConfig.ShowDestructibleObjectAssetsConfigEnum.Normal:
-                foreach (Asset asset in TrimAssets)
+            Transform assetTrans = trans * Transform;
+            // first trim assets. they are drawn behind.
+            foreach (AssetChild asset in AssetChildren)
+                if (asset.Type == DestructibleObjectChildTypeEnum.TRIM)
                     asset.DrawOn(canvas, assetTrans, config, context, state);
-                foreach (Asset asset in Assets)
+            // then the other assets
+            DestructibleObjectChildTypeEnum toShow = config.ShowDestructibleObjectAssets switch
+            {
+                RenderConfig.ShowDestructibleObjectAssetsConfigEnum.Normal => DestructibleObjectChildTypeEnum.BASE,
+                RenderConfig.ShowDestructibleObjectAssetsConfigEnum.Hurt => DestructibleObjectChildTypeEnum.HURT,
+                _ => throw new Exception(),
+            };
+            foreach (AssetChild asset in AssetChildren)
+                if (asset.Type == toShow)
                     asset.DrawOn(canvas, assetTrans, config, context, state);
-                break;
-            case RenderConfig.ShowDestructibleObjectAssetsConfigEnum.Hurt:
-                foreach (Asset asset in TrimAssets)
-                    asset.DrawOn(canvas, assetTrans, config, context, state);
-                foreach (Asset asset in HurtAssets)
-                    asset.DrawOn(canvas, assetTrans, config, context, state);
-                break;
         }
     }
 
@@ -81,19 +81,29 @@ public sealed class DestructibleObject : AbstractAsset, IDeserializable<Destruct
     (double, double) ICollisionParent.GetOffset(RenderContext context) => (0, 0);
     AbstractCollision[] ICollisionParent.Children { get => Collisions; set => Collisions = value; }
 
-    AbstractAsset[] IAssetParent.GetChildrenArray(AbstractAsset child)
-    {
-        if (Assets.Contains(child)) return Assets;
-        if (HurtAssets.Contains(child)) return HurtAssets;
-        if (TrimAssets.Contains(child)) return TrimAssets;
-        throw new ArgumentException("DestructibleObject does not have such a child");
-    }
+    AbstractAsset[] IAssetParent.Children { get => AssetChildren; set => AssetChildren = [.. value.Cast<AssetChild>()]; }
 
-    void IAssetParent.SetChildrenArray(AbstractAsset child, AbstractAsset[] newArray)
+    public sealed class AssetChild : AbstractAssetWithAssetName, IDeserializable<AssetChild>, ISerializable
     {
-        if (Assets.Contains(child)) Assets = [.. newArray.Cast<Asset>()];
-        else if (HurtAssets.Contains(child)) HurtAssets = [.. newArray.Cast<Asset>()];
-        else if (TrimAssets.Contains(child)) TrimAssets = [.. newArray.Cast<Asset>()];
-        else throw new ArgumentException("DestructibleObject does not have such a child");
+        public DestructibleObjectChildTypeEnum Type { get; set; }
+
+        public AssetChild() : base() { }
+        private AssetChild(XElement e) : base(e) { }
+        public static AssetChild Deserialize(XElement e) => new(e);
+
+        string ISerializable.GetXmlName() => Type switch
+        {
+            DestructibleObjectChildTypeEnum.BASE => "Asset",
+            DestructibleObjectChildTypeEnum.HURT => "HurtAsset",
+            DestructibleObjectChildTypeEnum.TRIM => "TrimAsset",
+            _ => throw new ArgumentOutOfRangeException($"Unknown destructible object asset child type {Type}"),
+        };
     }
+}
+
+public enum DestructibleObjectChildTypeEnum
+{
+    BASE,
+    HURT,
+    TRIM,
 }

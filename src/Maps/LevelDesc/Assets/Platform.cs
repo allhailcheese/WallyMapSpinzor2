@@ -107,14 +107,5 @@ public sealed class Platform : AbstractAssetWithAssetName, IDeserializable<Platf
         }
     }
 
-    AbstractAsset[]? IAssetParent.GetChildrenArray(AbstractAsset child)
-    {
-        return AssetChildren;
-    }
-
-    void IAssetParent.SetChildrenArray(AbstractAsset child, AbstractAsset[] newArray)
-    {
-        AssetChildren = newArray;
-        AssetName = null;
-    }
+    AbstractAsset[]? IAssetParent.Children { get => AssetChildren; set => AssetChildren = value; }
 }

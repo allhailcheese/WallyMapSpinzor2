@@ -79,6 +79,5 @@ public sealed class MovingPlatform : AbstractAsset, IDeserializable<MovingPlatfo
             a.DrawOn(canvas, childTrans, config, context, state);
     }
 
-    AbstractAsset[] IAssetParent.GetChildrenArray(AbstractAsset child) => Assets;
-    void IAssetParent.SetChildrenArray(AbstractAsset child, AbstractAsset[] newArray) => Assets = newArray;
+    AbstractAsset[] IAssetParent.Children { get => Assets; set => Assets = value; }
 }
