@@ -66,6 +66,7 @@ internal static class MapXmlExtensions
         nameof(Asset) => e.DeserializeTo<Asset>(),
         nameof(ForegroundAsset) => e.DeserializeTo<ForegroundAsset>(),
         nameof(MovingPlatform) => e.DeserializeTo<MovingPlatform>(),
+        "DestructibleCollision" => e.DeserializeTo<DestructibleObject>(),
         _ => null
     };
 }

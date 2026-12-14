@@ -49,6 +49,8 @@ public sealed class LevelMud : IDeserializable<LevelMud>, ISerializable, IDrawab
         e.SetAttributeValue("MudJumpBack", MudJumpBack.ToString().ToLowerInvariant());
     }
 
+    string ISerializable.GetXmlName() => "MudCollision";
+
     public void DrawOn(ICanvas canvas, Transform trans, RenderConfig config, RenderContext context, RenderState state)
     {
         if (!IsValid || !config.ShowMudLine) return;

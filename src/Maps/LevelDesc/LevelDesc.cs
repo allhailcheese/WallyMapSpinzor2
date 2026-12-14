@@ -30,7 +30,6 @@ public sealed class LevelDesc : IDeserializable<LevelDesc>, ISerializable, IDraw
     public AbstractCollision[] Collisions { get; set; } = [];
     public LevelMud? Mud { get; set; }
     public DynamicCollision[] DynamicCollisions { get; set; } = [];
-    public DestructibleObject[] DestructibleObjects { get; set; } = [];
     public Respawn[] Respawns { get; set; } = [];
     public DynamicRespawn[] DynamicRespawns { get; set; } = [];
     public AbstractItemSpawn[] ItemSpawns { get; set; } = [];
@@ -61,7 +60,6 @@ public sealed class LevelDesc : IDeserializable<LevelDesc>, ISerializable, IDraw
         Collisions = e.DeserializeCollisionChildren();
         Mud = e.DeserializeTo<LevelMud>();
         DynamicCollisions = e.DeserializeChildrenOfType<DynamicCollision>();
-        DestructibleObjects = e.DeserializeChildrenOfType<DestructibleObject>("DestructibleCollision");
         Respawns = e.DeserializeChildrenOfType<Respawn>();
         DynamicRespawns = e.DeserializeChildrenOfType<DynamicRespawn>();
         ItemSpawns = e.DeserializeItemSpawnChildren();
@@ -93,9 +91,8 @@ public sealed class LevelDesc : IDeserializable<LevelDesc>, ISerializable, IDraw
         e.AddManySerialized(Volumes);
         e.AddManySerialized(Collisions);
         if (Mud is not null && Mud.IsValid)
-            e.AddSerialized(Mud, "MudCollision");
+            e.AddSerialized(Mud);
         e.AddManySerialized(DynamicCollisions);
-        e.AddManySerialized(DestructibleObjects, "DestructibleCollision");
         e.AddManySerialized(Respawns);
         e.AddManySerialized(DynamicRespawns);
         e.AddManySerialized(ItemSpawns);
@@ -151,8 +148,6 @@ public sealed class LevelDesc : IDeserializable<LevelDesc>, ISerializable, IDraw
             c.DrawOn(canvas, trans, config, context, state);
         foreach (DynamicCollision dc in DynamicCollisions)
             dc.DrawOn(canvas, trans, config, context, state);
-        foreach (DestructibleObject @do in DestructibleObjects)
-            @do.DrawOn(canvas, trans, config, context, state);
         Mud?.DrawOn(canvas, trans, config, context, state);
         foreach (Respawn r in Respawns)
             r.DrawOn(canvas, trans, config, context, state);

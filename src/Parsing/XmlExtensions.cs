@@ -71,7 +71,7 @@ public static class XmlExtensions
 
     public static XElement SerializeToXElement<T>(this T t, string? name = null) where T : ISerializable
     {
-        XElement e = new(name ?? t.GetType().Name); t.Serialize(e); return e;
+        XElement e = new(name ?? t.GetXmlName()); t.Serialize(e); return e;
     }
 
     public static void AddSerialized<T>(this XElement e, T t, string? name = null) where T : ISerializable

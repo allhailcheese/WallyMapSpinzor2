@@ -4,15 +4,15 @@ using System.Xml.Linq;
 
 namespace WallyMapSpinzor2;
 
-public sealed class Platform : AbstractAsset, IDeserializable<Platform>, IAssetParent
+public sealed class Platform : AbstractAssetWithAssetName, IDeserializable<Platform>, IAssetParent
 {
     private const string NO_SKULLS = "am_NoSkulls";
     private const string HOTKEY = "am_Hotkey";
     private const string BLUE = "am_Blue";
     private const string RED = "am_Red";
 
-    private const string SIMPLE_ASSET_SWAP = "simple";
-    private const string ANIMTED_ASSET_SWAP = "animated";
+    public const string SIMPLE_ASSET_SWAP = "simple";
+    public const string ANIMTED_ASSET_SWAP = "animated";
 
     public string InstanceName { get; set; } = null!;
     public string? PlatformAssetSwap { get; set; }

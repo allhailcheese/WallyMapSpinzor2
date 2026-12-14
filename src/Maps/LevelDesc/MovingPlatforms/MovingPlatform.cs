@@ -4,16 +4,10 @@ using System.Xml.Linq;
 namespace WallyMapSpinzor2;
 
 /*
-yes, moving platforms can technically have the stuff you'd normally expect from a Platform
-if they have an AssetName, then they'd act like a Platform, and won't do anything with Animation
-but that would never be done ingame, so we just ignore AssetName when drawing.
+technically should be AbstractAssetWithAssetName, in which case it acts just like a Platform
+but that would never be done ingame, so we just ignore that it could have an AssetName.
 and yes the game does technically support MovingPlatform inside a Platform or MovingPlatform.
 don't question it.
-
-now, the real reason for making MovingPlatform an AbstractAsset is that it's possible for the game
-to put its MovingPlatforms AFTER Platforms, which would alter the drawing order.
-
-thanks bmg.
 */
 public sealed class MovingPlatform : AbstractAsset, IDeserializable<MovingPlatform>, IAssetParent
 {
@@ -21,7 +15,7 @@ public sealed class MovingPlatform : AbstractAsset, IDeserializable<MovingPlatfo
     public Animation Animation { get; set; } = null!;
     public AbstractAsset[] Assets { get; set; } = null!;
 
-    public MovingPlatform() { }
+    public MovingPlatform() : base() { }
     private MovingPlatform(XElement e) : base(e)
     {
         PlatID = e.GetAttribute("PlatID");
