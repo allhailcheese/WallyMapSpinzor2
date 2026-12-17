@@ -57,6 +57,16 @@ public sealed class DestructibleObject : AbstractAsset, IDeserializable<Destruct
         foreach (AbstractCollision col in Collisions)
             col.DrawOn(canvas, colTrans, config, context, state);
 
+        // hurtbox
+        if (config.ShowDestrucibleObjectHurtbox)
+        {
+            double left = Collisions.Min((col) => Math.Min(col.X1, col.X2));
+            double right = Collisions.Max((col) => Math.Max(col.X1, col.X2));
+            double top = Collisions.Min((col) => Math.Min(col.Y1, col.Y2));
+            double bottom = Collisions.Max((col) => Math.Max(col.Y1, col.Y2));
+            canvas.DrawBoxCapsule(left, top, right - left, bottom - top, config.ColorDestructibleObjectHurtbox, colTrans, DrawPriorityEnum.DATA, this);
+        }
+
         if (config.ShowDestructibleObjectAssets != RenderConfig.ShowDestructibleObjectAssetsConfigEnum.None)
         {
             Transform assetTrans = trans * Transform;
@@ -76,7 +86,6 @@ public sealed class DestructibleObject : AbstractAsset, IDeserializable<Destruct
                     asset.DrawOn(canvas, assetTrans, config, context, state);
         }
     }
-
 
     (double, double) ICollisionParent.GetOffset(RenderContext context) => (0, 0);
     AbstractCollision[] ICollisionParent.Children { get => Collisions; set => Collisions = value; }

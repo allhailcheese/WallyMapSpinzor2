@@ -88,6 +88,8 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
     public required bool ShowBackground { get; set; }
     // which destructible object assets, if any, to show
     public required ShowDestructibleObjectAssetsConfigEnum ShowDestructibleObjectAssets { get; set; }
+    // whether to show destructible object hurtbox
+    public required bool ShowDestrucibleObjectHurtbox { get; set; }
     //whether to show collision
     public required bool ShowCollision { get; set; }
     //whether to show collision normal overrides
@@ -170,6 +172,8 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
     public required Color ColorFireOffsetLine { get; set; }
     public required Color ColorFireDirection { get; set; }
 
+    public required Color ColorDestructibleObjectHurtbox { get; set; }
+
     public required Color ColorRespawn { get; set; }
     public required Color ColorInitialRespawn { get; set; }
     public required Color ColorExpandedInitRespawn { get; set; }
@@ -234,6 +238,7 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
         ShowAssets = other.ShowAssets;
         ShowBackground = other.ShowBackground;
         ShowDestructibleObjectAssets = other.ShowDestructibleObjectAssets;
+        ShowDestrucibleObjectHurtbox = other.ShowDestrucibleObjectHurtbox;
         ShowCollision = other.ShowCollision;
         ShowCollisionNormalOverride = other.ShowCollisionNormalOverride;
         ShowFireOffsetLocation = other.ShowFireOffsetLocation;
@@ -283,6 +288,7 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
         ColorFireOffset = other.ColorFireOffset;
         ColorFireOffsetLine = other.ColorFireOffsetLine;
         ColorFireDirection = other.ColorFireDirection;
+        ColorDestructibleObjectHurtbox = other.ColorDestructibleObjectHurtbox;
         ColorRespawn = other.ColorRespawn;
         ColorInitialRespawn = other.ColorInitialRespawn;
         ColorExpandedInitRespawn = other.ColorExpandedInitRespawn;
@@ -351,6 +357,7 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
         ShowAssets = getBool(nameof(ShowAssets), @default.ShowAssets);
         ShowBackground = getBool(nameof(ShowBackground), @default.ShowBackground);
         ShowDestructibleObjectAssets = getEnum(nameof(ShowDestructibleObjectAssets), @default.ShowDestructibleObjectAssets);
+        ShowDestrucibleObjectHurtbox = getBool(nameof(ShowDestrucibleObjectHurtbox), @default.ShowDestrucibleObjectHurtbox);
         ShowCollision = getBool(nameof(ShowCollision), @default.ShowCollision);
         ShowCollisionNormalOverride = getBool(nameof(ShowCollisionNormalOverride), @default.ShowCollisionNormalOverride);
         ShowFireOffsetLocation = getBool(nameof(ShowFireOffsetLocation), @default.ShowFireOffsetLocation);
@@ -400,6 +407,7 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
         ColorFireOffset = getColor(nameof(ColorFireOffset), @default.ColorFireOffset);
         ColorFireOffsetLine = getColor(nameof(ColorFireOffsetLine), @default.ColorFireOffsetLine);
         ColorFireDirection = getColor(nameof(ColorFireDirection), @default.ColorFireDirection);
+        ColorDestructibleObjectHurtbox = getColor(nameof(ColorDestructibleObjectHurtbox), @default.ColorDestructibleObjectHurtbox);
         ColorRespawn = getColor(nameof(ColorRespawn), @default.ColorRespawn);
         ColorInitialRespawn = getColor(nameof(ColorInitialRespawn), @default.ColorInitialRespawn);
         ColorExpandedInitRespawn = getColor(nameof(ColorExpandedInitRespawn), @default.ColorExpandedInitRespawn);
@@ -463,6 +471,7 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
         addValue(nameof(ShowAssets), ShowAssets);
         addValue(nameof(ShowBackground), ShowBackground);
         addValue(nameof(ShowDestructibleObjectAssets), ShowDestructibleObjectAssets);
+        addValue(nameof(ShowDestrucibleObjectHurtbox), ShowDestrucibleObjectHurtbox);
         addValue(nameof(ShowCollision), ShowCollision);
         addValue(nameof(ShowCollisionNormalOverride), ShowCollisionNormalOverride);
         addValue(nameof(ShowFireOffsetLocation), ShowFireOffsetLocation);
@@ -512,6 +521,7 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
         addColor(nameof(ColorFireOffset), ColorFireOffset);
         addColor(nameof(ColorFireOffsetLine), ColorFireOffsetLine);
         addColor(nameof(ColorFireDirection), ColorFireDirection);
+        addColor(nameof(ColorDestructibleObjectHurtbox), ColorDestructibleObjectHurtbox);
         addColor(nameof(ColorRespawn), ColorRespawn);
         addColor(nameof(ColorInitialRespawn), ColorInitialRespawn);
         addColor(nameof(ColorExpandedInitRespawn), ColorExpandedInitRespawn);
@@ -564,6 +574,7 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
         ShowAssets = true,
         ShowBackground = true,
         ShowDestructibleObjectAssets = ShowDestructibleObjectAssetsConfigEnum.Normal,
+        ShowDestrucibleObjectHurtbox = true,
         ShowCollision = true,
         ShowCollisionNormalOverride = true,
         ShowFireOffsetLocation = false,
@@ -613,6 +624,7 @@ public sealed class RenderConfig : IDeserializable<RenderConfig>, ISerializable
         ColorFireOffset = Color.FromHex(0x7000AA70),
         ColorFireOffsetLine = Color.FromHex(0xBB7000D0),
         ColorFireDirection = Color.FromHex(0xCC5000BE),
+        ColorDestructibleObjectHurtbox = Color.FromHex(0x88880080),
         ColorRespawn = Color.FromHex(0xFF7F0060),
         ColorInitialRespawn = Color.FromHex(0xFF000060),
         ColorExpandedInitRespawn = Color.FromHex(0xFF00FF60),

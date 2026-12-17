@@ -10,6 +10,8 @@ public interface ICanvas
     void DrawLineMultiColor(double x1, double y1, double x2, double y2, Color[] colors, Transform trans, DrawPriorityEnum priority, object? caller);
     //draw rect
     void DrawRect(double x, double y, double w, double h, bool filled, Color color, Transform trans, DrawPriorityEnum priority, object? caller);
+    //draw a capsule shape for the given rect, matching the game
+    void DrawBoxCapsule(double x, double y, double w, double h, Color color, Transform trans, DrawPriorityEnum priority, object? caller);
     //draw text. possibly multiline.
     void DrawString(double x, double y, string text, double fontSize, Color color, Transform trans, DrawPriorityEnum priority, object? caller);
 
