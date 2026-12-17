@@ -58,7 +58,7 @@ public sealed class DestructibleObject : AbstractAsset, IDeserializable<Destruct
             col.DrawOn(canvas, colTrans, config, context, state);
 
         // hurtbox
-        if (config.ShowDestrucibleObjectHurtbox)
+        if (config.ShowDestrucibleObjectHurtbox && Collisions.Length > 0)
         {
             double left = Collisions.Min((col) => Math.Min(col.X1, col.X2));
             double right = Collisions.Max((col) => Math.Max(col.X1, col.X2));
